@@ -29,7 +29,7 @@ class Database:
         self.db_path = db_path
         os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
 
-        # check_same_thread=False —允许 aiogram вызывать БД из разных
+        # check_same_thread=False — позволяет aiogram вызывать БД из разных
         # coroutine (потоков в одном event loop). Для MVP безопасно,
         # так как запись идёт через одно соединение.
         self.connection = sqlite3.connect(db_path, check_same_thread=False)
